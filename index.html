@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Ten Garden — Make Ten</title>
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <a class="skip" href="#main">Skip to lesson</a>
+  <header class="top">
+    <div class="brand">
+      <span class="logo" aria-hidden="true">🌱</span>
+      <div>
+        <p class="eyebrow">Number Adventure</p>
+        <h1>Ten Garden</h1>
+      </div>
+    </div>
+    <div class="header-actions">
+      <button type="button" id="btn-mute" class="ghost" aria-pressed="false">Sound off</button>
+      <button type="button" id="btn-reset-all" class="ghost">Reset lesson</button>
+    </div>
+  </header>
+
+  <main id="main">
+    <section id="screen-start" class="screen active" aria-labelledby="start-title">
+      <h2 id="start-title">Grow numbers to ten</h2>
+      <p class="lead">Place seeds on a ten-frame, finish groups that make ten, and solve short garden stories. About 8–12 minutes. An adult can help.</p>
+      <ul class="objectives" aria-label="What you will practice">
+        <li>Match numerals to quantities 0–10</li>
+        <li>Compose ten in different ways</li>
+        <li>Add and subtract within ten with objects</li>
+      </ul>
+      <button type="button" class="primary big" id="btn-start">Start</button>
+      <p class="fine">No login. Progress stays only in this browser. Free to use.</p>
+    </section>
+
+    <nav id="progress" class="progress" hidden aria-label="Lesson progress">
+      <button type="button" data-go="build" class="step">1 Build</button>
+      <button type="button" data-go="maketen" class="step">2 Make ten</button>
+      <button type="button" data-go="stories" class="step">3 Stories</button>
+      <button type="button" data-go="done" class="step">Done</button>
+    </nav>
+
+    <section id="screen-build" class="screen" aria-labelledby="build-title" hidden>
+      <h2 id="build-title">Build a quantity</h2>
+      <p class="prompt" id="build-prompt">Put seeds so the frame shows the number.</p>
+      <div class="row between">
+        <p class="target-num" id="build-target" aria-live="polite">5</p>
+        <div class="scaffold">
+          <label><input type="radio" name="scaffold" value="more" checked /> More help</label>
+          <label><input type="radio" name="scaffold" value="less" /> Less help</label>
+        </div>
+      </div>
+      <div class="tenframe" id="build-frame" role="group" aria-label="Ten-frame with 10 slots"></div>
+      <p class="countline" id="build-count" aria-live="polite">Seeds: 0</p>
+      <div class="controls">
+        <button type="button" id="build-add" class="primary">Add seed</button>
+        <button type="button" id="build-remove">Remove seed</button>
+        <button type="button" id="build-check" class="primary">Check</button>
+        <button type="button" id="build-hint">Hint</button>
+        <button type="button" id="build-reset">Reset frame</button>
+        <button type="button" id="build-next" class="primary" hidden>Next number</button>
+      </div>
+      <p class="feedback" id="build-feedback" role="status" aria-live="polite"></p>
+    </section>
+
+    <section id="screen-maketen" class="screen" aria-labelledby="maketen-title" hidden>
+      <h2 id="maketen-title">Make ten</h2>
+      <p class="prompt" id="maketen-prompt">Some seeds are already planted. Add more until there are ten.</p>
+      <p class="equation" id="maketen-eq" aria-live="polite">7 + ? = 10</p>
+      <div class="tenframe" id="maketen-frame" role="group" aria-label="Ten-frame for make ten"></div>
+      <p class="countline" id="maketen-count" aria-live="polite"></p>
+      <div class="controls">
+        <button type="button" id="maketen-add" class="primary">Add seed</button>
+        <button type="button" id="maketen-remove">Remove seed</button>
+        <button type="button" id="maketen-check" class="primary">Check</button>
+        <button type="button" id="maketen-hint">Hint</button>
+        <button type="button" id="maketen-reset">Reset extras</button>
+        <button type="button" id="maketen-next" class="primary" hidden>Next bond</button>
+      </div>
+      <p class="feedback" id="maketen-feedback" role="status" aria-live="polite"></p>
+    </section>
+
+    <section id="screen-stories" class="screen" aria-labelledby="stories-title" hidden>
+      <h2 id="stories-title">Garden stories</h2>
+      <p class="prompt" id="story-text"></p>
+      <div class="story-model">
+        <div class="tenframe compact" id="story-frame" role="group" aria-label="Story counters"></div>
+        <p class="equation" id="story-eq" aria-live="polite"></p>
+      </div>
+      <div class="controls">
+        <button type="button" id="story-add" class="primary">Add</button>
+        <button type="button" id="story-remove">Remove</button>
+        <button type="button" id="story-check" class="primary">Check</button>
+        <button type="button" id="story-hint">Hint</button>
+        <button type="button" id="story-reset">Reset</button>
+        <button type="button" id="story-next" class="primary" hidden>Next story</button>
+      </div>
+      <p class="feedback" id="story-feedback" role="status" aria-live="polite"></p>
+    </section>
+
+    <section id="screen-done" class="screen" aria-labelledby="done-title" hidden>
+      <h2 id="done-title">Lesson complete</h2>
+      <p class="lead">You practiced matching numbers, making ten, and solving story problems with objects.</p>
+      <ul class="summary" id="done-summary"></ul>
+      <p><strong>Next practice:</strong> Find ten objects at home (spoons, blocks) and split them into two groups that make ten.</p>
+      <button type="button" class="primary" id="btn-replay">Play again</button>
+    </section>
+  </main>
+
+  <footer class="foot">
+    <p>Adult guide: see <code>EDUCATOR_GUIDE.md</code> in the source package. No tracking. MIT license.</p>
+  </footer>
+  <script src="js/model.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
