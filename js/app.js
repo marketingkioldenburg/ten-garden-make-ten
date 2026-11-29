@@ -53,15 +53,24 @@
       const raw = localStorage.getItem('ten-garden-v1');
       if (!raw) return;
       const data = JSON.parse(raw);
+      if (!data || typeof data !== 'object' || Array.isArray(data)) return;
+      const bounded = (value, max) => Number.isInteger(value) && value >= 0 && value <= max ? value : 0;
+      const completed = data.completed && typeof data.completed === 'object' ? data.completed : {};
       Object.assign(state, {
-        screen: data.screen || 'start',
-        buildIndex: data.buildIndex || 0,
-        makeIndex: data.makeIndex || 0,
-        storyIndex: data.storyIndex || 0,
-        scaffold: data.scaffold || 'more',
-        completed: data.completed || state.completed,
-        sound: !!data.sound,
+        screen: ['start', 'build', 'maketen', 'stories', 'done'].includes(data.screen) ? data.screen : 'start',
+        buildIndex: bounded(data.buildIndex, state.buildTargets.length - 1),
+        makeIndex: bounded(data.makeIndex, state.makeStarts.length - 1),
+        storyIndex: bounded(data.storyIndex, state.stories.length - 1),
+        scaffold: data.scaffold === 'less' ? 'less' : 'more',
+        completed: {
+          build: bounded(completed.build, state.buildTargets.length),
+          maketen: bounded(completed.maketen, state.makeStarts.length),
+          stories: bounded(completed.stories, state.stories.length),
+        },
+        sound: data.sound === true,
       });
+      const story = state.stories[state.storyIndex];
+      state.storyCount = story.op === 'sub' ? story.a : 0;
     } catch (_) {}
   }
 
@@ -206,7 +215,7 @@
     showScreen('build');
   });
   $('btn-reset-all').addEventListener('click', () => {
-    localStorage.removeItem('ten-garden-v1');
+    try { localStorage.removeItem('ten-garden-v1'); } catch (_) {}
     location.reload();
   });
   $('btn-mute').addEventListener('click', () => {
@@ -354,6 +363,7 @@
 
   load();
   $('btn-mute').textContent = state.sound ? 'Sound on' : 'Sound off';
+  $('btn-mute').setAttribute('aria-pressed', String(state.sound));
   document.querySelectorAll('input[name="scaffold"]').forEach((inp) => {
     inp.checked = inp.value === state.scaffold;
   });
